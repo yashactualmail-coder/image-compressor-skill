@@ -1,0 +1,4 @@
+# Ignore local state and backups
+.media-backup/
+.agents/
+*.tmp.png
