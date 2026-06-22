@@ -2,7 +2,7 @@
 
 A modular, portable agent skill for scanning and compressing raster images and vector assets within any workspace. Designed to work with agentic platforms supporting the Agent Skills open standard.
 
-## 🚀 Capabilities
+## Capabilities
 
 * **Automated Scan**: Automatically scans the workspace for raster images (`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`) and vector assets (`.svg`).
 * **Original Backup**: Safely backs up all original assets to `.media-backup/` in the workspace root, preserving the file directory structure.
@@ -11,7 +11,7 @@ A modular, portable agent skill for scanning and compressing raster images and v
 
 ---
 
-## 📦 Installation
+## Installation
 
 Install this skill into your workspace customizations root:
 
@@ -21,7 +21,7 @@ npx skills add yashactualmail-coder/image-compressor-skill/media-compressor
 
 ---
 
-## 🛠️ Usage
+## Usage
 
 Trigger the skill using the following commands:
 
