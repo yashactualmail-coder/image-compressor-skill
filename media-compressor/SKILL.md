@@ -11,9 +11,9 @@ This skill scans the project workspace to compress raster images and vector asse
 
 ### 1. Tool Check & Installation
 Before compressing, check if the required compression tools are installed:
-- Run `ffmpeg -version` to verify `ffmpeg` is available (used for raster images: JPG, PNG, WebP).
+- Use `libvips` via `pyvips` for high-performance raster image compression. If not present, the script will attempt to install it via pip and the system package manager (`apt-get` or `brew`).
+- If `libvips` is unavailable and cannot be installed, verify if `ffmpeg` is available to use as a fallback.
 - Run `svgo --version` to check for SVG optimization tools.
-- If missing, attempt to install them via the system package manager (e.g., `apt-get install -y ffmpeg` or `npm install -g svgo`) or note that fallback compression methods will be used.
 
 ### 2. File Scan
 Scan the workspace (excluding `.git`, `node_modules`, and `.media-backup`) for the following file extensions:
@@ -25,10 +25,10 @@ For each target file:
 1. Create a backup folder named `.media-backup/` in the workspace root, preserving the directory structure.
 2. Copy the original file to `.media-backup/`.
 3. Compress the file in-place (or replace it):
-   - **For PNG/JPG/WebP/GIF**: Run `ffmpeg` to compress:
-     - JPEG: `ffmpeg -i input.jpg -q:v 2 output.jpg -y` (or adjust quality flag)
-     - PNG: `ffmpeg -i input.png -pred mixed -pix_fmt pal8 output.png -y`
-     - WebP: `ffmpeg -i input.webp -q:v 75 output.webp -y`
+   - **For PNG/JPG/WebP/GIF**: Compress using `libvips` (falling back to `ffmpeg` if not installed):
+     - libvips PNG: palette option enabled (8-bit palette conversion) with compression level 9.
+     - libvips JPEG: Quality 75 with optimized Huffman coding.
+     - libvips WebP: Quality 75 lossy compression.
    - **For SVG**: Use `svgo -i input.svg -o output.svg` if available.
 4. Calculate original size, compressed size, and percentage savings.
 
